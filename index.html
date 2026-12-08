@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartFarm — Aqlli qishloq xo'jaligi platformasi</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Toast bildirishnomalar -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Yuqori navigatsiya -->
+  <header class="topbar" id="top">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" id="brandHomeLink">
+        <span class="brand-mark">
+          <i class="fa-solid fa-seedling"></i>
+        </span>
+        <span class="brand-text">
+          <strong>Smart<span>Farm</span></strong>
+          <small>AgroTech OS v3.4</small>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="burger-btn"
+        id="burgerBtn"
+        aria-label="Menyuni ochish"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Asosiy menyu">
+        <a href="#farmer-cabinet" class="nav-link active">Kabinet</a>
+        <a href="#crops-catalog" class="nav-link">Ekinlar</a>
+        <a href="#planting-calendar" class="nav-link">Taqvim</a>
+        <a href="#irrigation-plans" class="nav-link">Sug'orish</a>
+        <a href="#weather-section" class="nav-link">Ob-havo</a>
+        <a href="#yield-stats" class="nav-link">Hosildorlik</a>
+        <a href="#fertilizers-section" class="nav-link">O'g'itlar</a>
+        <a href="#machinery-section" class="nav-link">Texnika</a>
+        <a href="#advisory-section" class="nav-link">Maslahatlar</a>
+        <a href="#charts-section" class="nav-link">Grafiklar</a>
+        <a href="#cost-calculator" class="nav-link">Xarajatlar</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="themeToggleBtn"
+          title="Kunduzgi / Tungi rejim"
+          aria-label="Mavzuni almashtirish"
+        >
+          <i class="fa-solid fa-sun" id="themeIcon"></i>
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-primary btn-sm"
+          id="openCabinetModalBtn"
+        >
+          <i class="fa-solid fa-user-check"></i>
+          <span id="headerFarmerName">Fermer kabineti</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero bo'limi -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            IoT sensorlar, AI tahlil va raqamli agronomiya tizimi
+          </div>
+          <h1 class="hero-title">
+            Aqlli boshqaruv — <span>yuqori hosil</span> va tejamkor xo‘jalik
+          </h1>
+          <p class="hero-desc">
+            Ekinlar katalogi, ekish taqvimi, avtomatik sug‘orish rejalari, aniq ob-havo
+            prognozi, texnika parki, o‘g‘it me’yorlari, interaktiv grafiklar va xarajat
+            kalkulyatori bitta raqamli platformada.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#cost-calculator" class="btn btn-primary" id="heroCalcBtn">
+              <i class="fa-solid fa-calculator"></i>
+              Xarajatlarni hisoblash
+            </a>
+            <a href="#crops-catalog" class="btn btn-secondary" id="heroCatalogBtn">
+              <i class="fa-solid fa-leaf"></i>
+              Ekinlar katalogi
+            </a>
+            <button type="button" class="btn btn-ghost" id="heroSyncBtn">
+              <i class="fa-solid fa-rotate"></i>
+              Ma'lumotlarni yangilash
+            </button>
+          </div>
+
+          <div class="hero-kpis">
+            <div class="kpi-card">
+              <strong id="heroTotalArea">120 ga</strong>
+              <span>Umumiy maydon</span>
+            </div>
+            <div class="kpi-card">
+              <strong id="heroWaterSaved">-34%</strong>
+              <span>Suv tejamkorligi</span>
+            </div>
+            <div class="kpi-card">
+              <strong id="heroAvgYield">48.5 s/ga</strong>
+              <span>O'rtacha hosildorlik</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-panel glass-card">
+          <div class="panel-top">
+            <div>
+              <span class="panel-tag">Jonli telemetriya</span>
+              <h2 id="activeFieldTitle">Dala #1 — Kuzgi bug'doy</h2>
+            </div>
+            <span class="status-pill status-good" id="fieldHealthBadge">Optimal holat</span>
+          </div>
+
+          <div class="telemetry-list">
+            <div class="telemetry-item">
+              <div class="telemetry-meta">
+                <span><i class="fa-solid fa-droplet"></i> Tuproq namligi</span>
+                <strong id="soilMoistureVal">68%</strong>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="soilMoistureBar" style="width: 68%;"></div>
+              </div>
+            </div>
+
+            <div class="telemetry-item">
+              <div class="telemetry-meta">
+                <span><i class="fa-solid fa-flask"></i> Azot (N) darajasi</span>
+                <strong id="nitrogenVal">74%</strong>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill fill-amber" id="nitrogenBar" style="width: 74%;"></div>
+              </div>
+            </div>
+
+            <div class="telemetry-item">
+              <div class="telemetry-meta">
+                <span><i class="fa-solid fa-temperature-half"></i> Tuproq harorati</span>
+                <strong id="soilTempVal">19.4°C</strong>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill fill-cyan" id="soilTempBar" style="width: 62%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-footer">
+            <div class="field-switcher">
+              <label for="quickFieldSelect" class="sr-only">Dalani tanlang</label>
+              <select id="quickFieldSelect" class="input-control">
+                <option value="0">Dala #1 — Kuzgi bug'doy (45 ga)</option>
+                <option value="1">Dala #2 — Paxta (40 ga)</option>
+                <option value="2">Dala #3 — Makkajo'xori (20 ga)</option>
+                <option value="3">Dala #4 — Pomidor issiqxonasi (15 ga)</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="quickIrrigateBtn">
+              <i class="fa-solid fa-shower"></i>
+              Sug'orishni boshlash
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. FERMERLAR KABINETI -->
+    <section class="section" id="farmer-cabinet">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">01 / Profil va xo'jalik</span>
+            <h2>Fermerlar kabineti</h2>
+            <p>Xo'jalik ma'lumotlarini tahrirlang, dalalar holatini kuzating va yangi dala qo'shing.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="editFarmerProfileBtn">
+              <i class="fa-solid fa-pen-to-square"></i>
+              Profilni tahrirlash
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="addFieldBtn">
+              <i class="fa-solid fa-plus"></i>
+              Yangi dala qo'shish
+            </button>
+          </div>
+        </div>
+
+        <div class="cabinet-grid">
+          <div class="glass-card farmer-profile-card">
+            <div class="farmer-header">
+              <div class="farmer-avatar" id="farmerAvatar">AK</div>
+              <div>
+                <h3 id="cabinetFarmerName">Azizbek Karimov</h3>
+                <p id="cabinetFarmName">"Baraka Agro Klaster" FK</p>
+                <span class="muted-text" id="cabinetRegion">Farg'ona viloyati, Quva tumani</span>
+              </div>
+            </div>
+
+            <div class="farmer-details">
+              <div class="detail-row">
+                <span>Telefon raqam:</span>
+                <strong id="cabinetPhone">+998 90 123 45 67</strong>
+              </div>
+              <div class="detail-row">
+                <span>STIR / Ro'yxat:</span>
+                <strong id="cabinetInn">308492104</strong>
+              </div>
+              <div class="detail-row">
+                <span>Umumiy yer maydoni:</span>
+                <strong id="cabinetTotalHa">120 gektar</strong>
+              </div>
+              <div class="detail-row">
+                <span>Faol sensorlar:</span>
+                <strong id="cabinetSensors">24 ta IoT tugun</strong>
+              </div>
+            </div>
+
+            <div class="cabinet-note">
+              <i class="fa-solid fa-circle-info"></i>
+              <span>Barcha o‘zgarishlar brauzer xotirasida (`localStorage`) avtomatik saqlanadi.</span>
+            </div>
+          </div>
+
+          <div class="glass-card fields-card">
+            <div class="card-top-bar">
+              <h3>Biriktirilgan dalalar ro'yxati</h3>
+              <span class="badge-count" id="fieldsCountBadge">4 ta dala</span>
+            </div>
+            <div class="fields-table-wrap">
+              <table class="data-table" id="fieldsTable">
+                <thead>
+                  <tr>
+                    <th>Dala nomi</th>
+                    <th>Ekin</th>
+                    <th>Maydon</th>
+                    <th>Namlik</th>
+                    <th>Holat</th>
+                    <th>Amallar</th>
+                  </tr>
+                </thead>
+                <tbody id="fieldsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. EKINLAR KATALOGI -->
+    <section class="section" id="crops-catalog">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">02 / Agro bazasi</span>
+            <h2>Ekinlar katalogi</h2>
+            <p>Ekin turlarini tanlang, vegetatsiya davri va agrotexnik ko'rsatkichlarni solishtiring.</p>
+          </div>
+          <div class="filter-controls">
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input
+                type="text"
+                id="cropSearchInput"
+                class="input-control"
+                placeholder="Ekin nomini qidiring..."
+              />
+            </div>
+            <div class="chip-group" id="cropCategoryChips">
+              <button type="button" class="chip active" data-category="all">Barchasi</button>
+              <button type="button" class="chip" data-category="don">Donli</button>
+              <button type="button" class="chip" data-category="texnik">Texnik</button>
+              <button type="button" class="chip" data-category="sabzavot">Sabzavot</button>
+              <button type="button" class="chip" data-category="poliz">Poliz va dukkakli</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards-grid crops-grid" id="cropsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. EKIN EKISH TAQVIMI -->
+    <section class="section" id="planting-calendar">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">03 / Mavsumiy rejalashtirish</span>
+            <h2>Ekin ekish taqvimi</h2>
+            <p>Oylar kesimida ekish, parvarishlash va yig'im-terim oynalarini ko'ring yoki yangi reja qo'shing.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="openAddTaskModalBtn">
+              <i class="fa-solid fa-calendar-plus"></i>
+              Taqvimga vazifa qo'shish
+            </button>
+          </div>
+        </div>
+
+        <div class="months-bar" id="monthsBar"></div>
+
+        <div class="calendar-layout">
+          <div class="glass-card">
+            <div class="card-top-bar">
+              <h3 id="selectedMonthTitle">Mart oyi agro-taqvimi</h3>
+              <span class="status-pill status-good" id="selectedMonthStatus">Faol ekish mavsumi</span>
+            </div>
+            <div id="monthTasksList" class="tasks-list"></div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-top-bar">
+              <h3>Yillik mavsumiy jadval</h3>
+              <span class="muted-text">12 oylik ko'rinish</span>
+            </div>
+            <div class="season-matrix" id="seasonMatrix"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SUG'ORISH REJALARI -->
+    <section class="section" id="irrigation-plans">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">04 / Gidro-boshqaruv</span>
+            <h2>Sug'orish rejalari</h2>
+            <p>Tomchilatib, yomg'irlatib yoki egatlab sug'orish rejalarini boshqaring va holatini o'zgartiring.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="autoOptimizeWaterBtn">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              AI suv optimallashtirish
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="openAddIrrigationModalBtn">
+              <i class="fa-solid fa-plus"></i>
+              Yangi sug'orish rejasi
+            </button>
+          </div>
+        </div>
+
+        <div class="irrigation-grid" id="irrigationGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5. OB-HAVO MA'LUMOTLARI -->
+    <section class="section" id="weather-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">05 / Agro-meteorologiya</span>
+            <h2>Ob-havo ma'lumotlari</h2>
+            <p>Hudud bo'yicha harorat, yog'ingarchilik, shamol va ekinlar uchun ob-havo tavsiyalari.</p>
+          </div>
+          <div class="region-selector">
+            <label for="weatherRegionSelect" class="sr-only">Hudud</label>
+            <select id="weatherRegionSelect" class="input-control">
+              <option value="fargona">Farg'ona vodiysi</option>
+              <option value="toshkent">Toshkent viloyati</option>
+              <option value="samarqand">Samarqand viloyati</option>
+              <option value="buxoro">Buxoro viloyati</option>
+              <option value="xorazm">Xorazm viloyati</option>
+            </select>
+            <button type="button" class="btn btn-secondary btn-sm" id="refreshWeatherBtn">
+              <i class="fa-solid fa-arrows-rotate"></i>
+              Yangilash
+            </button>
+          </div>
+        </div>
+
+        <div class="weather-layout">
+          <div class="glass-card weather-current" id="weatherCurrentCard"></div>
+          <div class="glass-card weather-forecast-card">
+            <h3>7 kunlik batafsil prognoz</h3>
+            <div class="forecast-grid" id="weatherForecastGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. HOSILDORLIK STATISTIKASI -->
+    <section class="section" id="yield-stats">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">06 / Natijadorlik</span>
+            <h2>Hosildorlik statistikasi</h2>
+            <p>Ekinlar kesimida reja va amaldagi hosildorlik (sentner/ga) hamda yalpi daromad ko'rsatkichlari.</p>
+          </div>
+          <div class="chip-group" id="yieldYearChips">
+            <button type="button" class="chip active" data-year="2026">2026-yil</button>
+            <button type="button" class="chip" data-year="2025">2025-yil</button>
+            <button type="button" class="chip" data-year="2024">2024-yil</button>
+          </div>
+        </div>
+
+        <div class="stats-kpi-row" id="yieldKpiRow"></div>
+
+        <div class="glass-card">
+          <div class="card-top-bar">
+            <h3 id="yieldTableTitle">2026-yil hosildorlik hisoboti</h3>
+            <button type="button" class="btn btn-secondary btn-sm" id="exportYieldReportBtn">
+              <i class="fa-solid fa-download"></i>
+              Hisobotni ko'rish
+            </button>
+          </div>
+          <div class="fields-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Ekin turi</th>
+                  <th>Maydon (ga)</th>
+                  <th>Reja (s/ga)</th>
+                  <th>Amalda (s/ga)</th>
+                  <th>Yalpi hosil (t)</th>
+                  <th>Bajarilish</th>
+                </tr>
+              </thead>
+              <tbody id="yieldTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. O'G'ITLAR HAQIDA MA'LUMOT -->
+    <section class="section" id="fertilizers-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">07 / Oziqlantirish</span>
+            <h2>O'g'itlar haqida ma'lumot</h2>
+            <p>Mineral va organik o'g'itlar tarkibi, qo'llash me'yorlari va gektar bo'yicha hisoblagich.</p>
+          </div>
+          <div class="inline-calc-box">
+            <label for="fertAreaInput">Maydon (ga):</label>
+            <input
+              type="number"
+              id="fertAreaInput"
+              class="input-control input-sm"
+              min="1"
+              max="5000"
+              value="10"
+            />
+          </div>
+        </div>
+
+        <div class="cards-grid fertilizers-grid" id="fertilizersGrid"></div>
+      </div>
+    </section>
+
+    <!-- 8. QISHLOQ XO'JALIGI TEXNIKALARI -->
+    <section class="section" id="machinery-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">08 / Texnika parki</span>
+            <h2>Qishloq xo'jaligi texnikalari</h2>
+            <p>Traktorlar, kombaynlar, purkagichlar va dronlar holatini kuzating hamda dalaga biriktiring.</p>
+          </div>
+          <div class="chip-group" id="machineryFilterChips">
+            <button type="button" class="chip active" data-mach-filter="all">Barchasi</button>
+            <button type="button" class="chip" data-mach-filter="available">Bo'sh</button>
+            <button type="button" class="chip" data-mach-filter="active">Ishda</button>
+            <button type="button" class="chip" data-mach-filter="maintenance">Servisda</button>
+          </div>
+        </div>
+
+        <div class="cards-grid machinery-grid" id="machineryGrid"></div>
+      </div>
+    </section>
+
+    <!-- 9. FERMERLAR UCHUN MASLAHATLAR -->
+    <section class="section" id="advisory-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">09 / Agronom tavsiyalari</span>
+            <h2>Fermerlar uchun maslahatlar</h2>
+            <p>Tuproq unumdorligi, zararkunandalarga qarshi kurash va suv tejash bo'yicha amaliy qo'llanmalar.</p>
+          </div>
+          <div class="chip-group" id="advisoryTopicChips">
+            <button type="button" class="chip active" data-topic="all">Barchasi</button>
+            <button type="button" class="chip" data-topic="tuproq">Tuproq</button>
+            <button type="button" class="chip" data-topic="suv">Suv tejash</button>
+            <button type="button" class="chip" data-topic="himoya">O'simlik himoyasi</button>
+          </div>
+        </div>
+
+        <div class="cards-grid advisory-grid" id="advisoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- 10. GRAFIK VA DIAGRAMMALAR -->
+    <section class="section" id="charts-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">10 / Vizual analitika</span>
+            <h2>Grafik va diagrammalar</h2>
+            <p>Hosildorlik dinamikasi, suv sarfi taqsimoti, xarajatlar ulushi va tuproq ko'rsatkichlari.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="randomizeChartsBtn">
+              <i class="fa-solid fa-shuffle"></i>
+              Simulyatsiya yangilash
+            </button>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="glass-card chart-card">
+            <h3>Oylik hosildorlik dinamikasi (s/ga)</h3>
+            <div class="chart-wrap">
+              <canvas id="yieldTrendChart"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-card chart-card">
+            <h3>Suv sarfi taqsimoti (ming m³)</h3>
+            <div class="chart-wrap">
+              <canvas id="waterUsageChart"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-card chart-card">
+            <h3>Xarajatlar tarkibi (%)</h3>
+            <div class="chart-wrap">
+              <canvas id="costBreakdownChart"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-card chart-card">
+            <h3>Dalalar agro-ko'rsatkichlari</h3>
+            <div class="chart-wrap">
+              <canvas id="soilRadarChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. XARAJATLARNI HISOBLASH -->
+    <section class="section" id="cost-calculator">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">11 / Moliyaviy kalkulyator</span>
+            <h2>Xarajatlarni hisoblash</h2>
+            <p>Maydon, ekin turi, urug', o'g'it, sug'orish, texnika va ishchi haqi bo'yicha aniq smeta tuzing.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="resetCalcBtn">
+              <i class="fa-solid fa-rotate-left"></i>
+              Standart qiymatlar
+            </button>
+          </div>
+        </div>
+
+        <div class="calculator-layout">
+          <form class="glass-card calc-form" id="costCalculatorForm">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="calcCropSelect">Ekin turi</label>
+                <select id="calcCropSelect" class="input-control">
+                  <option value="wheat" data-price="1850000" data-yield-price="3200000">Kuzgi bug'doy</option>
+                  <option value="cotton" data-price="2600000" data-yield-price="4400000">Paxta (O'rta tolali)</option>
+                  <option value="corn" data-price="2100000" data-yield-price="3650000">Makkajo'xori</option>
+                  <option value="tomato" data-price="3800000" data-yield-price="6200000">Pomidor</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="calcAreaInput">Maydon (gektar)</label>
+                <input
+                  type="number"
+                  id="calcAreaInput"
+                  class="input-control"
+                  min="0.5"
+                  max="10000"
+                  step="0.5"
+                  value="25"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="calcSeedCost">Urug'lik xarajati (so'm / ga)</label>
+                <input type="number" id="calcSeedCost" class="input-control" min="0" step="50000" value="950000" />
+              </div>
+
+              <div class="form-group">
+                <label for="calcFertCost">O'g'it va kimyoviy vosita (so'm / ga)</label>
+                <input type="number" id="calcFertCost" class="input-control" min="0" step="50000" value="1400000" />
+              </div>
+
+              <div class="form-group">
+                <label for="calcWaterCost">Sug'orish va elektr/yoqilg'i (so'm / ga)</label>
+                <input type="number" id="calcWaterCost" class="input-control" min="0" step="50000" value="780000" />
+              </div>
+
+              <div class="form-group">
+                <label for="calcMachCost">Texnika va ishchi haqi (so'm / ga)</label>
+                <input type="number" id="calcMachCost" class="input-control" min="0" step="50000" value="1250000" />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="calculateBtn">
+                <i class="fa-solid fa-calculator"></i>
+                Hisob-kitobni yangilash
+              </button>
+              <button type="button" class="btn btn-secondary" id="saveEstimateBtn">
+                <i class="fa-solid fa-bookmark"></i>
+                Smetani saqlash
+              </button>
+            </div>
+          </form>
+
+          <div class="glass-card calc-summary">
+            <h3>Moliyaviy xulosa</h3>
+            <div class="summary-highlight">
+              <span>Jami xarajat</span>
+              <strong id="calcTotalExpense">109 500 000 so'm</strong>
+            </div>
+
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>1 gektar uchun xarajat:</span>
+                <strong id="calcPerHa">4 380 000 so'm</strong>
+              </div>
+              <div class="summary-row">
+                <span>Taxminiy yalpi daromad:</span>
+                <strong id="calcEstRevenue">155 000 000 so'm</strong>
+              </div>
+              <div class="summary-row profit-row">
+                <span>Taxminiy sof foyda:</span>
+                <strong id="calcEstProfit">+45 500 000 so'm</strong>
+              </div>
+              <div class="summary-row">
+                <span>Rentabellik (ROI):</span>
+                <strong id="calcRoi">41.6%</strong>
+              </div>
+            </div>
+
+            <div class="saved-estimates-box">
+              <h4>Saqlangan smetalar (<span id="savedEstimatesCount">0</span>)</h4>
+              <div id="savedEstimatesList" class="saved-estimates-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Smart<span>Farm</span></strong>
+        <p>Aqlli qishloq xo'jaligi, IoT monitoring va agro-analitika platformasi.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#farmer-cabinet">Kabinet</a>
+        <a href="#crops-catalog">Ekinlar</a>
+        <a href="#irrigation-plans">Sug'orish</a>
+        <a href="#weather-section">Ob-havo</a>
+        <a href="#charts-section">Grafiklar</a>
+        <a href="#cost-calculator">Xarajatlar</a>
+      </div>
+
+      <div class="footer-meta">
+        <span>© <span id="currentYear">2026</span> SmartFarm AgroTech</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="backToTopBtn">
+          <i class="fa-solid fa-arrow-up"></i>
+          Yuqoriga
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Universal Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal-dialog glass-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal sarlavhasi</h3>
+        <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Yopish">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

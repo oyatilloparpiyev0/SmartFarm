@@ -1,0 +1,109 @@
+/* Planshet va o'rta ekranlar (1100px dan past) */
+@media (max-width: 1100px) {
+  .hero-grid,
+  .cabinet-grid,
+  .calendar-layout,
+  .weather-layout,
+  .calculator-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-kpi-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .months-bar {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+/* Mobil navigatsiya (920px dan past) */
+@media (max-width: 920px) {
+  .burger-btn {
+    display: flex;
+  }
+
+  .main-nav {
+    position: fixed;
+    top: 74px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 16px 20px 22px;
+    background: var(--bg-surface-strong);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+    display: none;
+    z-index: 99;
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  .nav-link {
+    padding: 10px 14px;
+    font-size: 0.95rem;
+  }
+
+  #headerFarmerName {
+    display: none;
+  }
+}
+
+/* Kichik planshet va katta telefonlar (768px dan past) */
+@media (max-width: 768px) {
+  .section {
+    padding: 38px 0;
+  }
+
+  .hero {
+    padding-top: 32px;
+  }
+
+  .charts-grid,
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .weather-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* Smartfonlar (520px dan past) */
+@media (max-width: 520px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .glass-card {
+    padding: 16px;
+    border-radius: var(--radius-md);
+  }
+
+  .hero-kpis,
+  .stats-kpi-row {
+    grid-template-columns: 1fr;
+  }
+
+  .months-bar {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .hero-cta .btn {
+    width: 100%;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
